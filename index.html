@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOTO — Democracia com memória</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== HEADER — logo esquerda, nav direita ===== -->
+  <header class="header">
+    <div class="header-container">
+
+      <!-- Logo -->
+      <div class="logo" id="logo">
+        <svg class="logo-svg" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7" cy="4" r="3.5" fill="#D4E84A" stroke="#1A52F5" stroke-width="1.5"/>
+          <path d="M1 9 L7 22 L13 9" stroke="#1A52F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27" cy="16" r="10" fill="#1A52F5"/>
+          <circle cx="23.5" cy="14" r="1.5" fill="white"/>
+          <circle cx="30.5" cy="14" r="1.5" fill="white"/>
+          <path d="M22.5 19.5 Q27 24 31.5 19.5" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <line x1="44" y1="8" x2="44" y2="24" stroke="#1A52F5" stroke-width="3" stroke-linecap="round"/>
+          <line x1="40" y1="13" x2="48" y2="13" stroke="#1A52F5" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="62" cy="16" r="8" stroke="#1A52F5" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- Nav -->
+      <nav class="header-nav">
+        <a href="#" class="nav-link">Descobrir</a>
+        <a href="#" class="nav-link">Como funciona</a>
+        <a href="#" class="nav-link cta">Cadastrar político</a>
+      </nav>
+
+      <!-- Hambúrguer mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ===== HOME VIEW ===== -->
+  <main id="home-view">
+
+    <!-- HERO — ShuffleGrid + copy -->
+    <section class="hero-section">
+      <div class="hero-card">
+
+        <!-- Texto -->
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Eleições 2026
+          </div>
+          <h1>A democracia<br>não acaba na urna.<br><em>Ela começa aqui.</em></h1>
+          <p>Descubra candidatos alinhados<br>com o que você acredita.</p>
+        </div>
+
+        <!-- Shuffle Grid — preenchido pelo JS -->
+        <div id="shuffle-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- BODY DA HOME — centralizado -->
+    <div class="home-body">
+      <div class="container">
+
+        <!-- BUSCA -->
+        <section class="search-section">
+          <div class="search-label">Buscar diretamente</div>
+          <div class="search-wrap">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Nome do político, partido..."
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <button class="search-clear-btn" id="search-clear" aria-label="Limpar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
+                  <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div class="autocomplete" id="autocomplete"></div>
+          </div>
+        </section>
+
+        <!-- FILTRO: ESTADO -->
+        <div class="filter-block">
+          <div class="filter-block-header">
+            <span class="filter-block-title">Estado ou cidade</span>
+            <button class="filter-icon-btn" title="Mais estados">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+                <line x1="11" y1="18" x2="13" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <div id="estado-grid"></div>
+        </div>
+
+        <!-- FILTRO: CARGO -->
+        <div class="filter-block">
+          <div class="filter-block-header">
+            <span class="filter-block-title">Pesquisar sobre?</span>
+            <button class="filter-icon-btn" title="Filtros avançados">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+                <line x1="11" y1="18" x2="13" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <div class="filter-grid" id="cargo-grid"></div>
+        </div>
+
+        <!-- FILTRO: TEMAS -->
+        <div class="filter-block">
+          <div class="filter-block-header">
+            <span class="filter-block-title">O que o seu candidato defende?</span>
+            <button class="filter-icon-btn" title="Mais temas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+                <line x1="11" y1="18" x2="13" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <div class="filter-grid" id="theme-grid"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RESULTS — sempre visível -->
+    <section class="results-section" id="results-section">
+      <div class="container">
+        <div class="results-header">
+          <span class="results-count" id="results-count"></span>
+          <select class="sort-select" id="sort-by">
+            <option value="relevance">Mais relevantes</option>
+            <option value="az">Nome A–Z</option>
+          </select>
+        </div>
+        <div class="active-pills" id="active-pills"></div>
+        <div class="politicians-grid" id="politicians-grid"></div>
+        <div class="empty-state" id="empty-state" style="display:none">
+          <span class="empty-icon">🔍</span>
+          <h3>Nenhum resultado</h3>
+          <p>Tente outros filtros ou busque por outro nome.</p>
+          <button class="btn-reset" id="btn-reset">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container" style="max-width:1200px">
+        <div class="footer-inner">
+          <svg viewBox="0 0 96 32" fill="none" width="72" height="24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="7" cy="4" r="3.5" fill="#D4E84A" stroke="#1A52F5" stroke-width="1.5"/>
+            <path d="M1 9 L7 22 L13 9" stroke="#1A52F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27" cy="16" r="10" fill="#1A52F5"/>
+            <circle cx="23.5" cy="14" r="1.5" fill="white"/><circle cx="30.5" cy="14" r="1.5" fill="white"/>
+            <path d="M22.5 19.5 Q27 24 31.5 19.5" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="44" y1="8" x2="44" y2="24" stroke="#1A52F5" stroke-width="3" stroke-linecap="round"/>
+            <line x1="40" y1="13" x2="48" y2="13" stroke="#1A52F5" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="62" cy="16" r="8" stroke="#1A52F5" stroke-width="3" fill="none"/>
+          </svg>
+          <p class="footer-tagline">Democracia com memória.</p>
+          <p class="footer-note">Dados mockados · Futuramente integrado com ~60k políticos</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ===== PROFILE VIEW ===== -->
+  <div id="profile-view" class="profile-view" style="display:none">
+    <div class="profile-topbar">
+      <div class="container" style="max-width:1200px">
+        <button class="back-btn" id="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Voltar à busca
+        </button>
+      </div>
+    </div>
+    <div id="profile-content"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
